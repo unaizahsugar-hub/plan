@@ -305,6 +305,7 @@ dialog.sheet[open]{animation:sin .22s cubic-bezier(.2,.8,.2,1)}
 .role.off{color:var(--bad)}
 .log td{font-size:14px}
 .acct p{margin:0;color:var(--mute)}
+.hero:not(:has(.track)){grid-template-columns:minmax(0,1fr)}
 
 </style>
 <dialog class="sheet" id="sheet" aria-labelledby="shT">
@@ -381,7 +382,7 @@ const I={
  dl:ic('<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>'),x:ic('<path d="M6 6l12 12M18 6L6 18"/>')
 };
 const ROUTES=[['home','لوحة الخطة'],['strategy','الاستراتيجية'],['setup','مراحل الإعداد'],['meetings','الاجتماعات وورش العمل'],['programs','البرامج الرئيسية'],['goals','الأهداف الكبرى والالتزامات'],['initiatives','المبادرات'],['kpis','المؤشرات'],['departments','الإدارات']];
-const AR=[['users','المستخدمين والصلاحيات'],['log','سجل التعديلات']];let ME=null;const RT=()=>ME?.role==='admin'?ROUTES.concat(AR):ROUTES;
+const AR=[['users','المستخدمين والصلاحيات'],['log','سجل التعديلات']];let ME=null;const RT=()=>ME?.role==='admin'?ROUTES.concat(AR):ME?.role==='manager'?ROUTES.filter(r=>MR.includes(r[0])):ROUTES;
 const PERSP=['المستفيدون','المالي','العمليات الداخلية','التعلم والنمو'];
 const STATUS=['لم تبدأ','قيد التنفيذ','مكتملة','متعثرة','مؤجلة'];
 const TRACKS=['التوعية والتثقيف الصحي','الفحوصات الدورية','الأجهزة والمستلزمات الطبية','العمليات الجراحية','الدراسات والأبحاث','أخرى'];
@@ -640,6 +641,18 @@ function applyPerms(root){if(!root||ME?.role==='admin')return;
  root.querySelectorAll('[data-kq]').forEach(t=>{const[id]=t.dataset.kq.split('|');if(!allowed('kpis',S.kpis.find(r=>r.id===id)))t.readOnly=true})}
 const _openSheet=openSheet;openSheet=function(c,id){_openSheet(c,id);if(ME?.role==='manager'){const sel=document.querySelector('#f_dept');if(sel){[...sel.options].forEach(o=>{if(o.value&&!ME.depts.includes(o.value))o.remove()});if(!sel.value&&ME.depts.length===1)sel.value=ME.depts[0]}}};
 
+/* ---------- manager scope: own department only ---------- */
+const MR=['home','goals','initiatives','kpis'];
+function scope(c,arr){if(ME?.role!=='manager')return arr;const ds=ME.depts||[];
+ if(c==='depts')return arr.filter(d=>ds.includes(d.id));
+ if(c==='goals')return arr.map(g=>({...g,tasks:(g.tasks||[]).filter(t=>ds.includes(t.dept))})).filter(g=>ds.includes(g.lead)||g.tasks.length);
+ if(c==='inits'||c==='kpis'||c==='meetings')return arr.filter(x=>ds.includes(x.dept));
+ if(c==='phases')return [];
+ return arr}
+const _home=V.home;V.home=()=>{const v=_home();if(ME?.role!=='manager')return v;
+ v.h=`<div class="vh"><div><h1>${esc(dl2(ME.depts))}</h1><p>مبادرات إدارتك ومؤشراتها ومهامها في الخطة التشغيلية 2027.</p></div></div>`;
+ v.b=v.b.replace(/<section class="track"[\s\S]*?<\/section>/,'');return v};
+
 /* ---------- admin views ---------- */
 const dl2=a=>(a||[]).map(dName).join('، ');
 V.users=()=>({h:`<div class="vh"><div><h1>المستخدمين والصلاحيات</h1><p>أنشئ حساب كل شخص بكلمة مرور تختارها، وحدد دوره والإدارات التي يعدّل عليها. مدير الإدارة يعدّل مبادرات ومؤشرات إداراته فقط، والاطلاع يشاهد بدون تعديل.</p></div><div class="acts"><button class="btn pri" type="button" data-u="new">${I.plus}مستخدم جديد</button></div></div>`,
@@ -719,7 +732,7 @@ async function boot(){
  ME=p;canWrite=ME.role!=='viewer';$('#gate').hidden=true;
  if(booted){go();meUi();return}booted=true;
  db=mkdb();
- for(const c of['depts','programs','goals','inits','kpis','meetings','phases'])db.collection(c).onSnapshot(s=>{S[c]=s.docs.map(d=>({...d.data(),id:d.id}));render()});
+ for(const c of['depts','programs','goals','inits','kpis','meetings','phases'])db.collection(c).onSnapshot(s=>{S[c]=scope(c,s.docs.map(d=>({...d.data(),id:d.id})));render()});
  db.doc('strat/main').onSnapshot(s=>{S.strat=s.exists?{...s.data()}:{};render()});
  go();meUi();
  try{await loadAll();$('#who').textContent='';meUi()}catch(e){$('#who').textContent='تعذر تحميل البيانات. حدّث الصفحة.'}
