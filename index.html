@@ -614,7 +614,7 @@ const MAIL='@sukar.plan',UNRE=/^[A-Za-z0-9._-]{3,30}$/;
 const ROLE={admin:'مدير النظام',manager:'مدير إدارة',viewer:'اطلاع فقط'};
 const COLN={inits:'مبادرة',kpis:'مؤشر',depts:'إدارة',programs:'برنامج',goals:'هدف أو التزام',meetings:'اجتماع',phases:'مرحلة',strat:'الاستراتيجية',users:'مستخدم'};
 const RPCERR={USERNAME_TAKEN:'اسم المستخدم مستخدم من قبل، اختر اسماً آخر.',USERNAME_FORMAT:'اسم المستخدم من 3 إلى 30 حرفاً إنجليزياً أو رقماً، بدون مسافات.',PASSWORD_SHORT:'كلمة المرور 8 أحرف على الأقل.',SELF_LOCK:'لا يمكنك إيقاف حسابك أو إنزال صلاحيتك أنت.',BAD_CODE:'رمز الإعداد غير صحيح.',ALREADY_SETUP:'تم إعداد مدير النظام من قبل. سجّل الدخول.',NOT_ADMIN:'هذا الإجراء لمدير النظام فقط.'};
-const rpcMsg=e=>{const m=String(e?.message||'');for(const k in RPCERR)if(m.includes(k))return RPCERR[k];return 'تعذر تنفيذ الطلب، تحقق من الاتصال ثم أعد المحاولة.'};
+const rpcMsg=e=>{const m=String(e?.message||'');for(const k in RPCERR)if(m.includes(k))return RPCERR[k];return 'تعذر تنفيذ الطلب. التفاصيل: '+(m||'لا يوجد رد من الخادم')};
 const ROWS={},CSUB={},DSUB=[];let loaded=false,UL=[],LG=null;
 const snapC=c=>({docs:[...(ROWS[c]||new Map())].map(([id,d])=>({id,data:()=>d})),metadata:{fromCache:false}});
 function emit(c){(CSUB[c]||[]).forEach(f=>f(snapC(c)));DSUB.filter(x=>x.c===c).forEach(x=>x.g())}
