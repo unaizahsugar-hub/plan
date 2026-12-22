@@ -343,6 +343,54 @@ a.rqi:hover{background:var(--tint)}
 .rm.ok{background:light-dark(#DDF3E6,#1E4A33);color:light-dark(#17663A,#BDEBD0)}
 .rm.run{background:light-dark(#FDF0D9,#4A3A1A);color:light-dark(#8A5A00,#F5D9A8)}
 .rm.bad{background:light-dark(#FBE3E3,#4A2222);color:light-dark(#A12C2C,#F5C2C2)}
+.kg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.kc{display:flex;flex-direction:column;gap:6px;background:var(--tint);border-radius:12px;padding:14px 16px}
+.kc .kl{font-size:14px;color:var(--mute)}
+.kc>b{font-size:26px;color:var(--head);font-variant-numeric:tabular-nums}
+.kc>b small{font-size:13px;color:var(--mute);font-weight:400}
+.kc .pill{align-self:flex-start}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;align-items:start}
+.box{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card)}
+.box>header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.box>header h2{font-size:17px;margin:0}
+.box>header span{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
+.rl{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-direction:column}
+.rl li{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.rl li:first-child{border-top:0}
+.rl li>div:not(.acts){display:flex;flex-direction:column;flex:1;min-width:0}
+.rl small{color:var(--mute);font-size:13px}
+.rl .acts{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.ri{flex:none;width:22px;height:22px;border-radius:99px;display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--line)}
+.ri.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.ri.ok svg{width:14px;height:14px}
+.ri.run{border-color:light-dark(#D99A2B,#E0B062);background:light-dark(#FDF0D9,#4A3A1A)}
+.ri.bad{border-color:var(--bad)}
+.fromm{color:var(--teal)}
+:root[data-mode=dark] .fromm{color:var(--sky)}
+.step>header{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.step>header>div{flex:1}
+.step>header p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.sn{flex:none;width:32px;height:32px;border-radius:99px;background:var(--cur);color:var(--curink);display:inline-flex;align-items:center;justify-content:center;font-weight:700}
+.ic3{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px;background:var(--card)}
+.ic3>header{display:flex;justify-content:space-between;gap:10px;margin-bottom:10px}
+.ic3 h3{margin:0 0 2px;font-size:16px}
+.qcols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:760px){.qcols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.qc{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14px;display:flex;flex-direction:column;gap:4px}
+.qc.on{border-color:var(--sky);background:var(--tint)}
+.qc ul{margin:4px 0 0;padding-inline-start:16px}
+.qc li.dn{color:var(--mute);text-decoration:line-through}
+.warn{color:var(--bad);font-size:14px;margin:8px 0 0}
+.kt{margin-top:12px}
+.kth{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.kt td,.kt th{font-size:14px;text-align:center}
+.kt td:first-child{text-align:start}
+.kt .miss{color:var(--bad)}
+.kt b.ok{color:var(--ok)}.kt b.run{color:var(--run)}.kt b.bad{color:var(--bad)}
+.mini{display:flex;align-items:center;gap:8px;min-width:140px}.mini .bar{flex:1}
+.dt3 td,.dt3 th{vertical-align:middle}
+.dt3 tbody th{font-weight:500;color:var(--ink);font-size:15px;text-align:start}
+#pdept{min-height:40px;border:1px solid var(--line);border-radius:9px;padding:6px 10px;background:var(--card);font-size:15px;color:var(--ink)}
 .dt.e{background:var(--card);color:var(--head);border:1.5px solid var(--strong)}
 
 </style>
@@ -417,13 +465,16 @@ const I={
  plus:ic('<path d="M12 5v14M5 12h14"/>'),edit:ic('<path d="M4 20h4L19 9l-4-4L4 16z"/>'),
  users:ic('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/>'),
  timeline:ic('<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M7.5 14h4M10 17h6"/>'),
+ check:'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+ dept:ic('<path d="M4 20V8l8-4 8 4v12"/><path d="M9 20v-6h6v6"/>'),
+ plan:ic('<rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>'),
  reqs:ic('<path d="M9 5h10M9 12h10M9 19h10"/><path d="M4 5.5l1.2 1.2L7.5 4.5M4 12.5l1.2 1.2 2.3-2.2M4 19.5l1.2 1.2 2.3-2.2"/>'),
  stats:ic('<path d="M5 20V9M10 20V4M15 20v-8M20 20v-5"/>'),
  log:ic('<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/>'),
  dl:ic('<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>'),x:ic('<path d="M6 6l12 12M18 6L6 18"/>')
 };
 const ROUTES=[['home','لوحة الخطة'],['reqs','متطلبات الإدارات'],['timeline','الجدول الزمني'],['strategy','الاستراتيجية'],['setup','مراحل الإعداد'],['meetings','الاجتماعات وورش العمل'],['programs','البرامج الرئيسية'],['goals','الأهداف الكبرى والالتزامات'],['initiatives','المبادرات'],['kpis','المؤشرات'],['stats','إحصائيات 2026'],['departments','الإدارات']];
-const AR=[['users','المستخدمين والصلاحيات'],['log','سجل التعديلات']];let ME=null;const RT=()=>ME?.role==='admin'?ROUTES.concat(AR):ME?.role==='manager'?ROUTES.filter(r=>MR.includes(r[0])).map(r=>r[0]==='reqs'?['reqs','متطلبات إدارتي']:r):ROUTES;
+const AR=[['users','المستخدمين والصلاحيات'],['log','سجل التعديلات']];let ME=null;const RT=()=>ME?.role==='admin'?ROUTES.concat(AR):ME?.role==='manager'?ROUTES.filter(r=>MR.includes(r[0])).map(r=>MLBL[r[0]]?[r[0],MLBL[r[0]]]:r):ROUTES;
 const PERSP=['المستفيدون','المالي','العمليات الداخلية','التعلم والنمو'];
 const STATUS=['لم تبدأ','قيد التنفيذ','مكتملة','متعثرة','مؤجلة'];
 const TRACKS=['التوعية والتثقيف الصحي','الفحوصات الدورية','الأجهزة والمستلزمات الطبية','العمليات الجراحية','الدراسات والأبحاث','أخرى'];
@@ -679,7 +730,6 @@ const gOk=g=>(g?.status||'معتمد')==='معتمد';
 const MCOLS=['inits','kpis','meetings','programs','stats'];
 function allowed(col,rec){if(!ME)return false;if(ME.role==='admin')return true;if(ME.role!=='manager')return false;const ds=ME.depts||[];
  if(MCOLS.includes(col))return !rec||ds.includes(rec.dept);
- if(col==='goals')return !rec||(ds.includes(rec.lead)&&!gOk(rec));
  return false}
 function applyPerms(root){if(!root||ME?.role==='admin')return;
  root.querySelectorAll('[data-act]').forEach(a=>{const[x,c,id]=a.dataset.act.split(':');if(x==='export')return;if(!allowed(c,id?S[c]?.find(r=>r.id===id):null))a.remove()});
@@ -695,7 +745,7 @@ const MR=['home','reqs','strategy','timeline','programs','goals','meetings','ini
 function scope(c,arr){if(c==='depts')S.deptsAll=arr;if(ME?.role!=='manager')return arr;const ds=ME.depts||[];
  if(c==='depts')return arr.filter(d=>ds.includes(d.id));
  if(c==='goals')return arr.filter(g=>gOk(g)||ds.includes(g.lead)||(g.tasks||[]).some(t=>ds.includes(t.dept)));
- if(['inits','kpis','meetings','stats'].includes(c))return arr.filter(x=>ds.includes(x.dept));
+ if(['inits','kpis','meetings','stats','marks','subs'].includes(c))return arr.filter(x=>ds.includes(x.dept));
  if(c==='phases')return [];
  return arr}
 const gStat=g=>gOk(g)?'':`<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:4px">${pill(g.status,g.status==='مسودة'?'':'run')}${ME?.role==='admin'?`<button class="btn sm pri" type="button" data-approve="${esc(g.id)}">اعتماد</button>`:''}</div>`;
@@ -865,6 +915,146 @@ $('#gF').addEventListener('submit',async e=>{e.preventDefault();const E=$('#gE')
  if(error){E.textContent=/fetch|network/i.test(error.message)?'تعذر الاتصال، تحقق من الإنترنت.':'اسم المستخدم أو كلمة المرور غير صحيحة.';return}
  boot()});
 
+/* ================= v3: simplified quarterly plan ================= */
+ROUTES.length=0;ROUTES.push(['home','لوحة المتابعة'],['dept','صفحة الإدارة'],['plan','خطة الإدارة'],['meetings','الاجتماعات'],['goals','الأهداف الكبرى'],['programs','البرامج الرئيسية'],['departments','الإدارات'],['strategy','الاستراتيجية']);
+MR.length=0;MR.push('home','plan','meetings','goals');
+const MLBL={home:'الرئيسية',plan:'خطة إدارتي'};
+MCOLS.length=0;MCOLS.push('inits','kpis','meetings','stats','marks','subs');
+S.marks=[];S.subs=[];
+const QN=['الربع الأول','الربع الثاني','الربع الثالث','الربع الرابع'];
+const QOPT=QN.map((n,i)=>[String(i+1),n]);
+const curQ=()=>{const d=new Date();return d.getFullYear()<2027?1:d.getFullYear()>2027?4:Math.floor(d.getMonth()/3)+1};
+let QS=curQ(),SEL_D=null;
+const num=v=>v!==''&&v!=null&&!isNaN(+v)?+v:null;
+const actQ=a=>+a.q||(a.due?(()=>{const d=pd(a.due);return d?(d.getFullYear()<2027?1:d.getFullYear()>2027?4:Math.floor(d.getMonth()/3)+1):0})():0);
+const kT=(k,q)=>num(k['t'+q]);
+const kA=(k,q)=>num(k['q'+q]);
+function kQ(k,q){const t=kT(k,q),a=kA(k,q);if(q>curQ()&&a==null)return{lab:'لم يحن الربع',c:'',r:null};if(a==null)return{lab:'لم تُدخل القيمة',c:'bad',r:null};if(t==null||t===0)return{lab:'بدون مستهدف',c:'',r:null};
+ const r=k.dir==='الأقل أفضل'?t/(a||1e-9):a/t;const p=Math.round(r*100);return{lab:`${p}%، ${r>=1?'محقق':r>=.75?'قريب من المستهدف':'دون المستهدف'}`,c:r>=1?'ok':r>=.75?'run':'bad',r}}
+const markOf=(g,i)=>S.marks.find(m=>m.id==='g_'+g+'_'+i);
+const subOf=(d,q)=>S.subs.find(s=>s.id===d+'_q'+q);
+const myDept=()=>ME?.role==='manager'?(ME.depts||[])[0]:(SEL_D||deptsSorted()[0]?.id);
+const outsOf=d=>S.meetings.filter(m=>m.dept===d).flatMap(m=>(m.acts||[]).map((o,i)=>({...o,mid:m.id,i,mt:m.title,md:m.date})));
+const linkLbl=v=>{if(!v)return'';if(v==='stats')return'أرقام 2026';if(v.startsWith('g:')){const g=S.goals.find(x=>x.id===v.slice(2));return g?'هدف كبير: '+g.name:''}const i=S.inits.find(x=>x.id===v);return i?'مبادرة '+iCode(i):''};
+
+/* forms */
+FS.inits=[{k:'name',l:'اسم المبادرة',t:'text',req:1},{k:'dept',l:'الإدارة',t:'sel',o:()=>deptOpts(),req:1,h:1},{k:'prog',l:'البرنامج الرئيسي',t:'sel',o:()=>S.programs.map(p=>[p.id,p.name]),h:1},
+ {k:'persp',l:'المنظور',t:'sel',o:()=>PERSP,h:1},{k:'owner',l:'المسؤول عن التنفيذ',t:'text',h:1},{k:'aim',l:'هدف المبادرة',t:'area'},
+ {k:'acts',l:'الأنشطة، ولكل نشاط ربعه',t:'rows',cols:[{k:'t',l:'النشاط',w:'1fr'},{k:'q',l:'الربع',t:'sel',o:()=>QOPT,w:'120px'},{k:'due',l:'الموعد (اختياري)',t:'date',w:'140px'},{k:'done',l:'منجز',t:'check',w:'24px'}]},
+ {k:'status',l:'الحالة',t:'sel',o:()=>STATUS,h:1}];
+FS.kpis=[{k:'name',l:'اسم المؤشر',t:'text',req:1},{k:'init',l:'المبادرة',t:'sel',o:()=>S.inits.filter(i=>!cur?.orig?.dept||true).map(i=>[i.id,iCode(i)+' '+i.name]),req:1,h:1},{k:'dept',l:'الإدارة',t:'sel',o:()=>deptOpts(),req:1,h:1},
+ {k:'unit',l:'الوحدة',t:'text',h:1,ph:'مستفيد، ريال، %…'},{k:'calc',l:'طريقة الاحتساب السنوي',t:'sel',o:()=>['تراكمي','آخر قيمة','متوسط'],h:1},{k:'dir',l:'الاتجاه',t:'sel',o:()=>['الأعلى أفضل','الأقل أفضل'],h:1},
+ {k:'prev',l:'فعلي 2026',t:'num',h:1},
+ {k:'t1',l:'مستهدف الربع الأول',t:'num',h:1},{k:'t2',l:'مستهدف الربع الثاني',t:'num',h:1},{k:'t3',l:'مستهدف الربع الثالث',t:'num',h:1},{k:'t4',l:'مستهدف الربع الرابع',t:'num',h:1},
+ {k:'_q',t:'quarters'},{k:'n',l:'سبب الفرق عن المستهدف',t:'area',hint:'اكتب سبب أي فرق كبير عن مستهدف الربع.'},{k:'source',l:'مصدر البيانات أو الشاهد',t:'text'}];
+FS.meetings=[{k:'title',l:'عنوان الاجتماع',t:'text',req:1},{k:'dept',l:'الإدارة',t:'sel',o:()=>deptOpts(),req:1,h:1},{k:'date',l:'التاريخ',t:'date',h:1},{k:'people',l:'الحضور',t:'text'},
+ {k:'out',l:'ملخص الاجتماع',t:'area'},
+ {k:'acts',l:'المخرجات، ويُربط كل مخرج بما يخصه في الخطة',t:'rows',cols:[{k:'t',l:'المخرج',w:'1fr'},{k:'link',l:'يرتبط بـ',t:'sel',o:()=>[['stats','أرقام 2026'],...S.inits.map(i=>[i.id,'مبادرة '+iCode(i)+' '+i.name]),...S.goals.filter(gOk).map(g=>['g:'+g.id,'هدف كبير: '+g.name])],w:'170px'},{k:'q',l:'الربع',t:'sel',o:()=>QOPT,w:'110px'},{k:'owner',l:'المسؤول',w:'110px'},{k:'done',l:'منجز',t:'check',w:'24px'}]}];
+TITLES.meetings='الاجتماع';
+let PRESET=null;
+const _os2=openSheet;openSheet=function(c,id){_os2(c,id);if(PRESET&&!id){for(const[k,v]of Object.entries(PRESET)){const e=document.querySelector('#f_'+k);if(e)e.value=v}}PRESET=null;
+ if(!id&&['inits','stats','meetings','kpis'].includes(c)){const e=$('#f_dept');const d=myDept();if(e&&!e.value&&d)e.value=d}};
+
+/* requirements per dept & quarter */
+function reqs3(d,q){const st=S.stats.filter(x=>x.dept===d),its=S.inits.filter(x=>x.dept===d),ks=S.kpis.filter(x=>x.dept===d);
+ const acts=its.flatMap(i=>i.acts||[]),aQ=acts.filter(a=>actQ(a)===q).length,unq=acts.filter(a=>!actQ(a)).length;
+ const kOk=its.length&&its.every(i=>ks.some(k=>k.init===i.id))&&ks.every(k=>kT(k,q)!=null);
+ const sub=subOf(d,q),outs=outsOf(d).filter(o=>!o.q||+o.q===q);
+ const r=[{t:'أرقام 2026',d:`${st.length} بند، والمطلوب 5 على الأقل`,ok:st.length>=5,part:st.length>0},
+  {t:'المبادرات',d:`${its.length} مبادرة، والمطلوب 3 على الأقل ولكل منها برنامج`,ok:its.length>=3&&its.every(i=>i.prog),part:its.length>0},
+  {t:`أنشطة ${QN[q-1]}`,d:unq?`${aQ} نشاط في هذا الربع، و${unq} نشاط بدون ربع`:`${aQ} نشاط في هذا الربع`,ok:aQ>0&&!unq,part:aQ>0},
+  {t:'مؤشرات بمستهدف الربع',d:`${ks.filter(k=>kT(k,q)!=null).length} من ${ks.length} مؤشر، ولكل مبادرة مؤشر`,ok:!!kOk,part:ks.length>0},
+  {t:`اعتماد خطة ${QN[q-1]}`,d:sub?.status==='معتمدة'?'معتمدة':sub?.status==='مرسلة'?'بانتظار اعتماد الرئيس التنفيذي':sub?.status==='معادة'?'أعيدت للتعديل':'لم تُرسل بعد',ok:sub?.status==='معتمدة',part:sub?.status==='مرسلة'}];
+ if(outs.length)r.push({t:'مخرجات الاجتماعات',d:`${outs.filter(o=>o.done).length} من ${outs.length} منفذ`,ok:outs.every(o=>o.done),part:outs.some(o=>o.done)});
+ return r}
+const rIcon=x=>x.ok?`<span class="ri ok" aria-label="مكتمل">${I.check||'✓'}</span>`:x.part?'<span class="ri run" aria-label="جزئي"></span>':'<span class="ri bad" aria-label="ناقص"></span>';
+const qChips=()=>`<div class="seg" role="group" aria-label="الربع">${QN.map((n,i)=>`<button class="btn sm" type="button" data-q="${i+1}" aria-pressed="${QS===i+1}">${n}${curQ()===i+1?' <small class="muted">الحالي</small>':''}</button>`).join('')}</div>`;
+const deptPick=id=>ME?.role==='manager'?'':`<select id="pdept" aria-label="الإدارة">${deptsSorted().map(d=>`<option value="${esc(d.id)}" ${d.id===id?'selected':''}>${esc(d.name)}</option>`).join('')}</select>`;
+
+/* dept page (manager home) */
+function deptPage(){const id=myDept(),d=dept(id);if(!d)return{h:`<div class="vh"><div><h1>صفحة الإدارة</h1></div></div>`,b:`<div class="empty"><b>لم تُربط بإدارة بعد</b>تواصل مع الرئيس التنفيذي.</div>`};
+ const q=QS,ks=S.kpis.filter(k=>k.dept===id),its=S.inits.filter(i=>i.dept===id),rq=reqs3(id,q),can=allowed('inits',{dept:id});
+ const kc=ks.map(k=>{const s=kQ(k,q),t=kT(k,q),a=kA(k,q);return`<div class="kc"><span class="kl">${esc(k.name)}</span><b>${a==null?'—':nf.format(a)} <small>${t==null?'بدون مستهدف':'من '+nf.format(t)} ${esc(k.unit||'')}</small></b>${pill(s.lab,s.c)}</div>`}).join('');
+ const todo=[...its.flatMap(i=>(i.acts||[]).map((a,j)=>({a,j,i})).filter(x=>actQ(x.a)===q).map(({a,j,i})=>({done:a.done,t:a.t,sub:`مبادرة ${iCode(i)}${a.due?'، '+fd(a.due):''}`,ck:`act|${i.id}|${j}`,ok:can}))),
+  ...outsOf(id).filter(o=>!o.q||+o.q===q).map(o=>({done:o.done,t:o.t,sub:`من اجتماع ${o.md?fd(o.md):esc(o.mt)}${o.link?'، '+linkLbl(o.link):''}`,ck:`out|${o.mid}|${o.i}`,ok:allowed('meetings',{dept:id}),m:1})),
+  ...S.goals.filter(gOk).flatMap(g=>(g.tasks||[]).map((t,i)=>({t,i,g})).filter(x=>x.t.dept===id).map(({t,i,g})=>({done:t.done||markOf(g.id,i)?.done,t:t.t,sub:'مهمة في هدف كبير: '+g.name,ck:`gt|${g.id}|${i}|${id}`,ok:allowed('marks',{dept:id})})))];
+ const done=rq.filter(x=>x.ok).length;
+ return{h:`<div class="vh"><div><h1>${esc(d.name)}</h1><p>الخطة التشغيلية 2027${d.manager?'، المدير: '+esc(d.manager):''}</p></div><div class="acts">${deptPick(id)}</div></div>`,
+ b:`${qChips()}
+ <section class="sec"><h2>مؤشرات الأداء، ${QN[q-1]}</h2>${ks.length?`<div class="kg">${kc}</div>`:`<div class="empty"><b>لا مؤشرات بعد</b>أضف المؤشرات من خطة الإدارة، داخل كل مبادرة.</div>`}</section>
+ <div class="two sec">
+  <section class="box"><header><h2>متطلبات الخطة</h2><span>${done} من ${rq.length}</span></header><ul class="rl">${rq.map(x=>`<li>${rIcon(x)}<div><b>${esc(x.t)}</b><small>${esc(x.d)}</small></div></li>`).join('')}</ul><a class="btn sm" href="#plan">فتح خطة الإدارة</a></section>
+  <section class="box"><header><h2>المطلوب في ${QN[q-1]}</h2><span>${todo.filter(x=>x.done).length} من ${todo.length}</span></header>${todo.length?`<ul class="chk">${todo.map(x=>`<li><label><input type="checkbox" ${x.done?'checked':''} ${x.ok?'':'disabled'} data-ck="${esc(x.ck)}"><span><span class="${x.done?'dn':''}">${esc(x.t)}</span><br><small class="${x.m?'fromm':''}">${x.sub}</small></span></label></li>`).join('')}</ul>`:'<p class="muted">لا شيء مجدول لهذا الربع. أضف أنشطة للمبادرات واختر لها الربع.</p>'}</section>
+ </div>`}}
+
+/* admin home */
+function adminHome(){const q=QS,ds=deptsSorted();
+ const rows=ds.map(d=>{const rq=reqs3(d.id,q),ks=S.kpis.filter(k=>k.dept===d.id),kv=ks.map(k=>kQ(k,q)),acts=S.inits.filter(i=>i.dept===d.id).flatMap(i=>i.acts||[]).filter(a=>actQ(a)===q);
+  return{d,rq,ok:rq.filter(x=>x.ok).length,n:rq.length,kOk:kv.filter(s=>s.c==='ok').length,kN:ks.length,aD:acts.filter(a=>a.done).length,aN:acts.length,sub:subOf(d.id,q)}});
+ const pend=S.subs.filter(s=>s.status==='مرسلة');
+ const sum=(f)=>rows.reduce((s,x)=>s+f(x),0);
+ const avgReq=rows.length?Math.round(rows.reduce((s,x)=>s+x.ok/x.n,0)/rows.length*100):0;
+ return{h:`<div class="vh"><div><h1>لوحة المتابعة</h1><p>أين وصلت كل إدارة في بناء خطتها وتنفيذها، ربعاً بربع.</p></div></div>`,
+ b:`${qChips()}
+ <div class="kg sec">
+  <div class="kc"><span class="kl">اكتمال متطلبات الإدارات</span><b>${P(avgReq)}</b>${bar(avgReq,1)}</div>
+  <div class="kc"><span class="kl">مؤشرات محققة في ${QN[q-1]}</span><b>${sum(x=>x.kOk)} <small>من ${sum(x=>x.kN)}</small></b></div>
+  <div class="kc"><span class="kl">أنشطة منجزة في ${QN[q-1]}</span><b>${sum(x=>x.aD)} <small>من ${sum(x=>x.aN)}</small></b></div>
+  <div class="kc"><span class="kl">خطط بانتظار اعتمادك</span><b>${pend.length}</b></div>
+ </div>
+ ${pend.length?`<section class="sec box"><header><h2>بانتظار اعتمادك</h2></header><ul class="rl">${pend.map(s=>`<li><span class="ri run"></span><div><b>${esc(dName(s.dept))}</b><small>خطة ${QN[s.q-1]}، أُرسلت ${s.at?fd(s.at.slice(0,10)):''}</small></div><div class="acts"><button class="btn sm" type="button" data-od="${esc(s.dept)}" data-go="plan">مراجعة</button><button class="btn sm pri" type="button" data-sub="approve|${esc(s.dept)}|${s.q}">اعتماد</button></div></li>`).join('')}</ul></section>`:''}
+ <section class="sec"><h2>الإدارات</h2><div class="tw"><table class="dt3"><thead><tr><th>الإدارة</th><th>المتطلبات</th><th>المؤشرات المحققة</th><th>الأنشطة المنجزة</th><th>خطة الربع</th><th></th></tr></thead><tbody>
+ ${rows.sort((a,b)=>a.ok/a.n-b.ok/b.n).map(x=>`<tr class="rw"><th scope="row">${x.d.code?`<span class="code">${x.d.code}</span> `:''}${esc(x.d.name)}<br><small class="muted">${esc(x.d.manager||'بدون مدير')}</small></th><td><div class="mini">${bar(Math.round(x.ok/x.n*100),1)}<span>${x.ok} من ${x.n}</span></div></td><td>${x.kN?`${x.kOk} من ${x.kN}`:'—'}</td><td>${x.aN?`${x.aD} من ${x.aN}`:'—'}</td><td>${x.sub?pill(x.sub.status,x.sub.status==='معتمدة'?'ok':x.sub.status==='مرسلة'?'run':'bad'):pill('لم تُرسل','')}</td><td><button class="btn sm" type="button" data-od="${esc(x.d.id)}" data-go="dept">فتح</button></td></tr>`).join('')}
+ </tbody></table></div></section>`}}
+V.home=()=>ME?.role==='manager'?deptPage():adminHome();
+V.dept=()=>deptPage();
+
+/* plan page */
+V.plan=()=>{const id=myDept(),d=dept(id);if(!d)return{h:`<div class="vh"><div><h1>خطة الإدارة</h1></div></div>`,b:''};
+ const st=S.stats.filter(x=>x.dept===id),its=S.inits.filter(i=>i.dept===id).sort((a,b)=>(+a.seq||0)-(+b.seq||0)),ks=S.kpis.filter(k=>k.dept===id),isM=ME?.role==='manager',isA=ME?.role==='admin';
+ const s1=`<section class="sec step"><header><span class="sn">1</span><div><h2>أرقام 2026</h2><p>أرقام الإدارة الفعلية لعام 2026، وهي الأساس الذي تُبنى عليه المستهدفات.</p></div>${btn('إضافة رقم','add:stats',{i:'plus',c:'sm'})}</header>
+  ${st.length?`<div class="tw"><table><thead><tr><th>البند</th><th>الفعلي 2026</th><th>المصدر</th><th></th></tr></thead><tbody>${st.map(x=>`<tr class="rw"><td><b>${esc(x.name)}</b></td><td class="n">${num(x.value)!=null?nf.format(+x.value):esc(x.value||'—')} <span class="muted">${esc(x.unit||'')}</span></td><td>${esc(x.source||'')}</td><td>${btn('','edit:stats:'+x.id,{i:'edit',c:'ghost sm',a:'aria-label="تعديل"'})}</td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">لم تُسجل أرقام بعد. المطلوب 5 بنود على الأقل: المستفيدون، الخدمات، الفعاليات، الإيرادات…</p>'}</section>`;
+ const iCard=i=>{const acts=(i.acts||[]).map((a,j)=>({a,j})),ik=ks.filter(k=>k.init===i.id),pg=S.programs.find(p=>p.id===i.prog);
+  return`<article class="ic3"><header><div><h3><span class="code">${esc(iCode(i))}</span> ${esc(i.name)}</h3><small class="muted">${pg?'برنامج '+esc(pg.name):'<span style="color:var(--bad)">بدون برنامج</span>'}${i.persp?'، '+esc(i.persp):''}${i.owner?'، المسؤول: '+esc(i.owner):''}</small></div>${btn('تعديل','edit:inits:'+i.id,{i:'edit',c:'ghost sm'})}</header>
+  <div class="qcols">${[1,2,3,4].map(q=>{const l=acts.filter(x=>actQ(x.a)===q);return`<div class="qc${q===QS?' on':''}"><b>${QN[q-1]}</b>${l.length?`<ul>${l.map(x=>`<li class="${x.a.done?'dn':''}">${esc(x.a.t)}</li>`).join('')}</ul>`:'<small class="muted">لا أنشطة</small>'}</div>`}).join('')}</div>
+  ${acts.some(x=>!actQ(x.a))?`<p class="warn">أنشطة بدون ربع: ${acts.filter(x=>!actQ(x.a)).map(x=>esc(x.a.t)).join('، ')}</p>`:''}
+  <div class="kt"><div class="kth"><b>المؤشرات</b><button class="btn sm" type="button" data-addkpi="${esc(i.id)}" ${allowed('kpis',{dept:id})?'':'hidden'}>${I.plus}إضافة مؤشر</button></div>
+  ${ik.length?`<div class="tw"><table><thead><tr><th>المؤشر</th><th>فعلي 2026</th>${QN.map((n,q)=>`<th>${n.replace('الربع ','ر ')}<br><small>مستهدف / فعلي</small></th>`).join('')}<th></th></tr></thead><tbody>${ik.map(k=>`<tr class="rw"><td><b>${esc(k.name)}</b> <small class="muted">${esc(k.unit||'')}</small></td><td class="n">${num(k.prev)!=null?nf.format(+k.prev):'—'}</td>${[1,2,3,4].map(q=>{const t=kT(k,q),a=kA(k,q),s=kQ(k,q);return`<td class="n"><span class="${t==null?'miss':''}">${t==null?'؟':nf.format(t)}</span> / <b class="${s.c}">${a==null?'—':nf.format(a)}</b></td>`}).join('')}<td>${btn('','edit:kpis:'+k.id,{i:'edit',c:'ghost sm',a:'aria-label="تعديل المؤشر"'})}</td></tr>`).join('')}</tbody></table></div>`:'<p class="warn">لا يوجد مؤشر لهذه المبادرة.</p>'}</div></article>`};
+ const s2=`<section class="sec step"><header><span class="sn">2</span><div><h2>المبادرات والمؤشرات</h2><p>لكل مبادرة أنشطة موزعة على الأرباع، ومؤشر واحد على الأقل بمستهدف لكل ربع.</p></div>${btn('مبادرة جديدة','add:inits',{i:'plus',c:'sm pri'})}</header>${its.length?its.map(iCard).join(''):'<p class="muted">لا مبادرات بعد. المطلوب 3 مبادرات على الأقل.</p>'}</section>`;
+ const s3=`<section class="sec step"><header><span class="sn">3</span><div><h2>الاعتماد ربعاً بربع</h2><p>أرسل خطة كل ربع للرئيس التنفيذي قبل بدايته. بعد الاعتماد تُتابع في الصفحة الرئيسية.</p></div></header>
+  <ul class="rl">${[1,2,3,4].map(q=>{const s=subOf(id,q),rq=reqs3(id,q).slice(0,4),ready=rq.every(x=>x.ok);return`<li>${s?.status==='معتمدة'?'<span class="ri ok">'+(I.check||'')+'</span>':s?.status==='مرسلة'?'<span class="ri run"></span>':'<span class="ri bad"></span>'}<div><b>خطة ${QN[q-1]}</b><small>${s?.status==='معتمدة'?'معتمدة':s?.status==='مرسلة'?'بانتظار الاعتماد':s?.status==='معادة'?'أعيدت للتعديل'+(s.note?': '+esc(s.note):''):ready?'جاهزة للإرسال':'أكمل المتطلبات أولاً: '+rq.filter(x=>!x.ok).map(x=>x.t).join('، ')}</small></div><div class="acts">${isM&&s?.status!=='معتمدة'&&s?.status!=='مرسلة'?`<button class="btn sm pri" type="button" data-sub="submit|${esc(id)}|${q}" ${ready?'':'disabled'}>إرسال للاعتماد</button>`:''}${isA&&s?.status!=='معتمدة'?`<input id="rn_${q}" placeholder="ملاحظة الإعادة…" aria-label="ملاحظة الإعادة" style="min-height:34px;width:170px"><button class="btn sm" type="button" data-sub="return|${esc(id)}|${q}">إعادة للتعديل</button><button class="btn sm pri" type="button" data-sub="approve|${esc(id)}|${q}">اعتماد</button>`:''}</div></li>`}).join('')}</ul></section>`;
+ return{h:`<div class="vh"><div><h1>${isM?'خطة إدارتي':'خطة الإدارة'}</h1><p>${esc(d.name)}: ثلاث خطوات بالترتيب.</p></div><div class="acts">${deptPick(id)}</div></div>`,b:`${qChips()}${s1}${s2}${s3}`}};
+
+/* meetings */
+V.meetings=()=>{const isM=ME?.role==='manager',ms=[...S.meetings].filter(m=>!SEL_D||isM||!V.meetings.f||m.dept===V.meetings.f).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+ return{h:`<div class="vh"><div><h1>الاجتماعات</h1><p>ملخص كل اجتماع ومخرجاته. كل مخرج مربوط بما يخصه في الخطة، ويظهر في الصفحة الرئيسية للإدارة ضمن المطلوب في ربعه.</p></div><div class="acts">${btn('اجتماع جديد','add:meetings',{i:'plus',c:'pri'})}</div></div>`,
+ b:ms.length?`<div class="cards">${ms.map(m=>`<article class="cd"><header><div><h3>${esc(m.title)}</h3><span class="muted">${esc(dName(m.dept))}${m.date?'، '+fd(m.date):''}${m.people?'، الحضور: '+esc(m.people):''}</span></div>${btn('','edit:meetings:'+m.id,{i:'edit',c:'ghost sm',a:'aria-label="تعديل"'})}</header>${m.out?`<p style="margin:0;line-height:1.7">${esc(m.out)}</p>`:''}${(m.acts||[]).length?`<ul class="chk">${m.acts.map((o,i)=>`<li><label><input type="checkbox" ${o.done?'checked':''} ${allowed('meetings',m)?'':'disabled'} data-ck="out|${m.id}|${i}"><span><span class="${o.done?'dn':''}">${esc(o.t)}</span><br><small class="fromm">${esc(linkLbl(o.link)||'غير مربوط')}${o.q?'، '+QN[o.q-1]:''}${o.owner?'، '+esc(o.owner):''}</small></span></label></li>`).join('')}</ul>`:'<span class="muted">لا مخرجات مسجلة.</span>'}</article>`).join('')}</div>`:empty('لا اجتماعات بعد','سجّل اجتماع التخطيط وملخصه، واربط كل مخرج بمبادرة أو بأرقام 2026 أو بهدف كبير.','add:meetings','اجتماع جديد')}};
+
+/* goals: managers tick their tasks via marks */
+const _goalsV=V.goals;V.goals=()=>{const v=_goalsV();if(ME?.role!=='manager')return v;
+ v.b=v.b.replace(/data-tog="goals\|([^|]+)\|tasks\|(\d+)"/g,(m,g,i)=>{const go=S.goals.find(x=>x.id===g),t=go?.tasks?.[+i];return t&&ME.depts.includes(t.dept)?`data-ck="gt|${g}|${i}|${t.dept}"`:'data-ro="1"'});
+ v.b=v.b.replace(/<input type="checkbox" ([^>]*)data-ck="gt\|([^|]+)\|(\d+)\|([^"]+)"/g,(m,a,g,i,d)=>`<input type="checkbox" ${a.replace(/checked|disabled/g,'')}${markOf(g,+i)?.done||S.goals.find(x=>x.id===g)?.tasks?.[+i]?.done?'checked ':''}data-ck="gt|${g}|${i}|${d}"`);
+ v.b=v.b.replace(/<input type="checkbox" ([^>]*)data-ro="1"/g,'<input type="checkbox" disabled $1');
+ v.h=v.h.replace(/<div class="acts">[\s\S]*<\/div><\/div>$/,'</div>');return v};
+
+/* events */
+document.addEventListener('click',async e=>{
+ const qb=e.target.closest('[data-q]');if(qb){QS=+qb.dataset.q;render(true);return}
+ const od=e.target.closest('[data-od]');if(od){SEL_D=od.dataset.od;try{sessionStorage.setItem('seld',SEL_D)}catch(_){}location.hash=od.dataset.go||'dept';render(true);return}
+ const ak=e.target.closest('[data-addkpi]');if(ak){const i=S.inits.find(x=>x.id===ak.dataset.addkpi);PRESET={init:i.id,dept:i.dept,calc:'تراكمي',dir:'الأعلى أفضل'};openSheet('kpis');return}
+ const sb=e.target.closest('[data-sub]');if(sb){const[a,d,q]=sb.dataset.sub.split('|');const id=d+'_q'+q;sb.disabled=true;
+  const data={dept:d,q:+q,status:a==='submit'?'مرسلة':a==='approve'?'معتمدة':'معادة',at:new Date().toISOString(),by:ME?.name||''};
+  if(a==='return')data.note=($('#rn_'+q)?.value||'').trim();
+  try{await db.doc('subs/'+id).set(data);toast(a==='submit'?'أُرسلت الخطة للاعتماد':a==='approve'?'تم الاعتماد':'أُعيدت للتعديل')}catch(err){sb.disabled=false;toast(fail(err))}return}});
+document.addEventListener('change',async e=>{
+ if(e.target.id==='pdept'){SEL_D=e.target.value;try{sessionStorage.setItem('seld',SEL_D)}catch(_){}render(true);return}
+ const c=e.target.closest('[data-ck]');if(!c)return;const[k,id,ix,dp]=c.dataset.ck.split('|'),v=c.checked;
+ try{if(k==='act'){const i=S.inits.find(x=>x.id===id);const acts=(i.acts||[]).map((a,j)=>j===+ix?{...a,done:v}:a);await db.doc('inits/'+id).update({acts})}
+  else if(k==='out'){const m=S.meetings.find(x=>x.id===id);const acts=(m.acts||[]).map((a,j)=>j===+ix?{...a,done:v}:a);await db.doc('meetings/'+id).update({acts})}
+  else if(k==='gt'){if(ME?.role==='admin'){const g=S.goals.find(x=>x.id===id);const tasks=(g.tasks||[]).map((t,j)=>j===+ix?{...t,done:v}:t);await db.doc('goals/'+id).update({tasks})}else await db.doc('marks/g_'+id+'_'+ix).set({dept:dp,goal:id,i:+ix,done:v})}}
+ catch(err){c.checked=!v;toast(fail(err))}});
+try{SEL_D=sessionStorage.getItem('seld')}catch(_){}
+
 /* ---------- boot ---------- */
 function meUi(){const m=$('#me');m.hidden=false;m.innerHTML=`<b>${esc(ME.name)}</b><span>${ROLE[ME.role]}${ME.role==='manager'&&ME.depts?.length?'، '+esc(dl2(ME.depts)):''}</span><button class="btn sm" type="button" data-me="acct">حسابي</button>`}
 let booted=false;
@@ -876,7 +1066,7 @@ async function boot(){
  ME=p;canWrite=ME.role!=='viewer';$('#gate').hidden=true;
  if(booted){go();meUi();return}booted=true;
  db=mkdb();
- for(const c of['depts','programs','goals','inits','kpis','meetings','phases','stats'])db.collection(c).onSnapshot(s=>{S[c]=scope(c,s.docs.map(d=>({...d.data(),id:d.id})));render()});
+ for(const c of['depts','programs','goals','inits','kpis','meetings','phases','stats','marks','subs'])db.collection(c).onSnapshot(s=>{S[c]=scope(c,s.docs.map(d=>({...d.data(),id:d.id})));render()});
  db.doc('strat/main').onSnapshot(s=>{S.strat=s.exists?{...s.data()}:{};render()});
  go();meUi();
  try{await loadAll();$('#who').textContent='';meUi()}catch(e){$('#who').textContent='تعذر تحميل البيانات. حدّث الصفحة.'}
