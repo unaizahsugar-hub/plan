@@ -330,6 +330,19 @@ dialog.sheet[open]{animation:sin .22s cubic-bezier(.2,.8,.2,1)}
 .gantt td.on{background:light-dark(#D9EEF6,#1F4A63)}
 .gantt .now{box-shadow:inset 0 0 0 2px var(--sky)}
 .dt{display:inline-flex;min-width:20px;height:20px;border-radius:99px;background:var(--strong);color:var(--priink);font-size:12px;font-weight:700;align-items:center;justify-content:center;padding:0 5px}
+.rq{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-top:16px}
+.rqi{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card);color:inherit;text-decoration:none}
+a.rqi:hover{background:var(--tint)}
+.rqi h3{font-size:16px;margin:0 0 4px;color:var(--head)}
+.rqi p{margin:0 0 6px;color:var(--ink);font-size:14px;line-height:1.6}
+.rqi small{color:var(--mute);font-size:13px}
+.steps{margin:0;padding-inline-start:22px;display:flex;flex-direction:column;gap:8px;line-height:1.7}
+.rqm th,.rqm td{text-align:center;white-space:nowrap}
+.rqm tbody th{text-align:start;font-weight:500}
+.rm{display:inline-flex;min-width:34px;justify-content:center;padding:2px 8px;border-radius:99px;font-variant-numeric:tabular-nums;background:var(--tint);font-size:13px}
+.rm.ok{background:light-dark(#DDF3E6,#1E4A33);color:light-dark(#17663A,#BDEBD0)}
+.rm.run{background:light-dark(#FDF0D9,#4A3A1A);color:light-dark(#8A5A00,#F5D9A8)}
+.rm.bad{background:light-dark(#FBE3E3,#4A2222);color:light-dark(#A12C2C,#F5C2C2)}
 .dt.e{background:var(--card);color:var(--head);border:1.5px solid var(--strong)}
 
 </style>
@@ -404,12 +417,13 @@ const I={
  plus:ic('<path d="M12 5v14M5 12h14"/>'),edit:ic('<path d="M4 20h4L19 9l-4-4L4 16z"/>'),
  users:ic('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/>'),
  timeline:ic('<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M7.5 14h4M10 17h6"/>'),
+ reqs:ic('<path d="M9 5h10M9 12h10M9 19h10"/><path d="M4 5.5l1.2 1.2L7.5 4.5M4 12.5l1.2 1.2 2.3-2.2M4 19.5l1.2 1.2 2.3-2.2"/>'),
  stats:ic('<path d="M5 20V9M10 20V4M15 20v-8M20 20v-5"/>'),
  log:ic('<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/>'),
  dl:ic('<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>'),x:ic('<path d="M6 6l12 12M18 6L6 18"/>')
 };
-const ROUTES=[['home','لوحة الخطة'],['timeline','الجدول الزمني'],['strategy','الاستراتيجية'],['setup','مراحل الإعداد'],['meetings','الاجتماعات وورش العمل'],['programs','البرامج الرئيسية'],['goals','الأهداف الكبرى والالتزامات'],['initiatives','المبادرات'],['kpis','المؤشرات'],['stats','إحصائيات 2026'],['departments','الإدارات']];
-const AR=[['users','المستخدمين والصلاحيات'],['log','سجل التعديلات']];let ME=null;const RT=()=>ME?.role==='admin'?ROUTES.concat(AR):ME?.role==='manager'?ROUTES.filter(r=>MR.includes(r[0])):ROUTES;
+const ROUTES=[['home','لوحة الخطة'],['reqs','متطلبات الإدارات'],['timeline','الجدول الزمني'],['strategy','الاستراتيجية'],['setup','مراحل الإعداد'],['meetings','الاجتماعات وورش العمل'],['programs','البرامج الرئيسية'],['goals','الأهداف الكبرى والالتزامات'],['initiatives','المبادرات'],['kpis','المؤشرات'],['stats','إحصائيات 2026'],['departments','الإدارات']];
+const AR=[['users','المستخدمين والصلاحيات'],['log','سجل التعديلات']];let ME=null;const RT=()=>ME?.role==='admin'?ROUTES.concat(AR):ME?.role==='manager'?ROUTES.filter(r=>MR.includes(r[0])).map(r=>r[0]==='reqs'?['reqs','متطلبات إدارتي']:r):ROUTES;
 const PERSP=['المستفيدون','المالي','العمليات الداخلية','التعلم والنمو'];
 const STATUS=['لم تبدأ','قيد التنفيذ','مكتملة','متعثرة','مؤجلة'];
 const TRACKS=['التوعية والتثقيف الصحي','الفحوصات الدورية','الأجهزة والمستلزمات الطبية','العمليات الجراحية','الدراسات والأبحاث','أخرى'];
@@ -677,7 +691,7 @@ const _openSheet=openSheet;openSheet=function(c,id){_openSheet(c,id);
  if(ME?.role==='manager'){for(const k of['#f_dept','#f_lead']){const sel=document.querySelector(k);if(sel){[...sel.options].forEach(o=>{if(o.value&&!ME.depts.includes(o.value))o.remove()});if(!sel.value&&ME.depts.length===1)sel.value=ME.depts[0]}}}};
 
 /* ---------- manager scope ---------- */
-const MR=['home','strategy','timeline','programs','goals','meetings','initiatives','kpis','stats'];
+const MR=['home','reqs','strategy','timeline','programs','goals','meetings','initiatives','kpis','stats'];
 function scope(c,arr){if(c==='depts')S.deptsAll=arr;if(ME?.role!=='manager')return arr;const ds=ME.depts||[];
  if(c==='depts')return arr.filter(d=>ds.includes(d.id));
  if(c==='goals')return arr.filter(g=>gOk(g)||ds.includes(g.lead)||(g.tasks||[]).some(t=>ds.includes(t.dept)));
@@ -735,6 +749,44 @@ V.timeline=()=>{const it=tlItems(),ds=TL.dept?[TL.dept]:null;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-tl]');if(!b)return;const[k,v]=b.dataset.tl.split(':');
  if(k==='mode'){if(TL.mode!==v){TL.mode=v;const cm=nowM();TL.p=v==='m'?cm:Math.floor(cm/3)}}else TL.p=+v;render(true)});
 document.addEventListener('change',e=>{if(e.target.id==='tldept'){TL.dept=e.target.value;render(true)}});
+
+/* ---------- department requirements ---------- */
+function reqsFor(d){const id=d.id,st=S.stats.filter(x=>x.dept===id),its=S.inits.filter(x=>x.dept===id),ks=S.kpis.filter(x=>x.dept===id),ms=S.meetings.filter(x=>x.dept===id),ps=S.programs.filter(x=>x.dept===id);
+ const dated=its.filter(i=>i.start&&i.end&&(i.acts||[]).length&&(i.acts||[]).every(a=>a.due)).length;
+ const kfull=ks.filter(k=>k.target!==''&&k.target!=null&&k.prev!==''&&k.prev!=null&&k.calc).length;
+ const kl=its.filter(i=>ks.some(k=>k.init===i.id)).length;
+ const gt=S.goals.filter(g=>gOk(g)).flatMap(g=>(g.tasks||[]).filter(t=>t.dept===id));
+ return[
+ {k:'stats',t:'إحصائيات 2026',w:'أرقام إدارتك الفعلية لعام 2026 مع توزيعها على الأرباع ومصدر كل رقم. هي خط الأساس لمستهدفات 2027.',min:'5 بنود على الأقل',n:st.length,ok:st.length>=5,part:st.length>0,go:'#stats'},
+ {k:'meet',t:'اجتماع التخطيط',w:'سجّل اجتماع مقابلة التخطيط مع الرئيس التنفيذي، ومخرجاته والإجراءات المطلوبة.',min:'اجتماع واحد على الأقل',n:ms.length,ok:ms.length>=1,part:false,go:'#meetings'},
+ {k:'prog',t:'البرامج الرئيسية',w:'راجع البرامج التي تملكها إدارتك، وحدّث وصفها ومستهدفها، أو أضف برنامجاً جديداً إن وجد.',min:'للإدارات المالكة لبرامج',n:ps.length,ok:ps.length>=1,part:false,opt:true,go:'#programs'},
+ {k:'inits',t:'المبادرات',w:'مبادرات إدارتك لعام 2027، لكل مبادرة هدف ومنظور وبرنامج تتبعه.',min:'3 مبادرات على الأقل',n:its.length,ok:its.length>=3,part:its.length>0,go:'#initiatives'},
+ {k:'dates',t:'التواريخ والأنشطة',w:'لكل مبادرة تاريخ بداية ونهاية، وأنشطة لكل منها موعد. بها يكتمل الجدول الزمني.',min:'كل المبادرات',n:`${dated}/${its.length}`,ok:its.length>0&&dated===its.length,part:dated>0,go:'#initiatives'},
+ {k:'kpis',t:'المؤشرات والمستهدفات',w:'مؤشر واحد على الأقل لكل مبادرة، بفعلي 2026 ومستهدف 2027 وطريقة الاحتساب.',min:'مؤشر مكتمل لكل مبادرة',n:`${kfull}/${ks.length}`,ok:its.length>0&&kl===its.length&&kfull===ks.length,part:kfull>0,go:'#kpis'},
+ {k:'goals',t:'مهام الأهداف الكبرى',w:'مهام إدارتك في الأهداف الكبرى المعتمدة، واقترح أهدافاً كبرى تخص إدارتك ليعتمدها الرئيس التنفيذي.',min:'للاطلاع والاقتراح',n:gt.length,ok:true,part:false,opt:true,go:'#goals'}]}
+const reqPct=d=>{const r=reqsFor(d).filter(x=>!x.opt);return Math.round(r.filter(x=>x.ok).length/r.length*100)};
+const rMark=x=>x.opt?(+x.n>0?pill('مسجل','ok'):pill('اختياري','')):x.ok?pill('مكتمل','ok'):x.part?pill('جزئي','run'):pill('لم يبدأ','bad');
+V.reqs=()=>{const due=S.strat?.reqDue||'',isA=ME?.role==='admin',ds=deptsSorted();
+ const dueH=`<div class="fld h" style="max-width:260px">${isA?`<label for="reqdue"><span>آخر موعد للتعبئة</span></label><input type="date" id="reqdue" value="${esc(due)}">`:`<span>آخر موعد للتعبئة</span><b>${due?fd(due):'لم يُحدد بعد'}</b>`}</div>`;
+ const steps=`<section class="sec"><h2>طريقة التعبئة بالترتيب</h2><ol class="steps">
+  <li><b>ابدأ بإحصائيات 2026.</b> أرقامك الفعلية هي الأساس الذي تُبنى عليه المستهدفات.</li>
+  <li><b>سجّل اجتماع التخطيط.</b> ما اتُّفق عليه مع الرئيس التنفيذي يصير مرجع المبادرات.</li>
+  <li><b>أضف المبادرات</b> وحدد لكل واحدة البرنامج والمنظور وتاريخ البداية والنهاية.</li>
+  <li><b>قسّم كل مبادرة إلى أنشطة</b> ولكل نشاط موعد، فتظهر في الجدول الزمني.</li>
+  <li><b>أضف المؤشرات</b>: فعلي 2026 من إحصائياتك، ثم مستهدف 2027.</li>
+  <li><b>تابع شهرياً</b>: علّم الأنشطة المنجزة، وأدخل قيم المؤشرات نهاية كل ربع.</li></ol></section>`;
+ if(!isA){const d=ds[0];if(!d)return{h:`<div class="vh"><div><h1>متطلبات إدارتي</h1></div></div>`,b:`<div class="empty"><b>لم تُربط بإدارة بعد</b>تواصل مع الرئيس التنفيذي لربط حسابك بإدارتك.</div>`};
+  const r=reqsFor(d),p=reqPct(d);
+  return{h:`<div class="vh"><div><h1>متطلبات إدارتي</h1><p>ما المطلوب من ${esc(d.name)} في الخطة التشغيلية 2027. تتحدث الحالة تلقائياً مع كل ما تعبّيه.</p></div></div>`,
+  b:`<div class="hero" style="grid-template-columns:minmax(0,1fr) auto;align-items:end"><div class="overall"><div class="row"><span>اكتمال متطلبات الإدارة</span><b>${P(p)}</b></div>${bar(p,1)}</div>${dueH}</div>
+  <div class="rq">${r.map(x=>`<a class="rqi" href="${x.go}"><div><h3>${esc(x.t)}</h3><p>${esc(x.w)}</p><small>${esc(x.min)}، المسجل: <span class="num" dir="ltr">${esc(String(x.n))}</span></small></div>${rMark(x)}</a>`).join('')}</div>${steps}`}}
+ const rows=ds.map(d=>({d,r:reqsFor(d),p:reqPct(d)}));const avgP=avg(rows.map(x=>x.p));const K=rows[0]?.r||[];
+ return{h:`<div class="vh"><div><h1>متطلبات الإدارات</h1><p>ما المطلوب من كل مدير إدارة في الخطة التشغيلية 2027، وأين وصلت كل إدارة. تتحدث تلقائياً مع ما يعبّيه المدراء.</p></div></div>`,
+ b:`<div class="hero" style="grid-template-columns:minmax(0,1fr) auto;align-items:end"><div class="overall"><div class="row"><span>متوسط اكتمال الإدارات</span><b>${P(avgP)}</b></div>${bar(avgP,1)}<p class="note">${rows.filter(x=>x.p===100).length} من ${rows.length} إدارات أكملت متطلباتها.</p></div>${dueH}</div>
+ <section class="sec"><h2>حالة كل إدارة</h2><div class="tw"><table class="rqm"><thead><tr><th>الإدارة</th><th>المدير</th>${K.map(x=>`<th>${esc(x.t)}</th>`).join('')}<th>الاكتمال</th></tr></thead><tbody>${rows.sort((a,b)=>a.p-b.p).map(({d,r,p})=>`<tr><th scope="row">${d.code?`<span class="code">${d.code}</span> `:''}${esc(d.name)}</th><td>${esc(d.manager||'—')}</td>${r.map(x=>`<td><span class="rm ${x.opt?'':x.ok?'ok':x.part?'run':'bad'}" title="${esc(x.min)}">${esc(String(x.n))}</span></td>`).join('')}<td><b>${P(p)}</b></td></tr>`).join('')}</tbody></table></div>
+ <p class="note">الرقم في كل خانة هو المسجل فعلاً. الأخضر: مكتمل، البرتقالي: جزئي، الأحمر: لم يبدأ. البرامج ومهام الأهداف الكبرى لا تدخل في نسبة الاكتمال.</p></section>
+ <section class="sec"><h2>المطلوب من كل مدير</h2><div class="rq">${K.map(x=>`<div class="rqi"><div><h3>${esc(x.t)}</h3><p>${esc(x.w)}</p><small>${esc(x.min)}</small></div>${x.opt?pill('اختياري',''):''}</div>`).join('')}</div></section>${steps}`}};
+document.addEventListener('change',async e=>{if(e.target.id!=='reqdue')return;try{await db.doc('strat/main').update({reqDue:e.target.value});toast('تم حفظ الموعد')}catch(err){toast(fail(err))}});
 
 /* ---------- home additions ---------- */
 const _home=V.home;V.home=()=>{const v=_home();
