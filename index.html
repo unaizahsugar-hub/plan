@@ -415,6 +415,48 @@ a.rqi:hover{background:var(--tint)}
 @media(max-width:600px){.kv th:nth-child(4),.kv td:nth-child(4){display:none}.kv input.kin{width:100px}}
 .qsel{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}
 .qsel select{min-height:38px;border:1px solid var(--line);border-radius:9px;padding:4px 10px;background:var(--card);color:var(--ink);font-size:15px}
+.one{list-style:none;margin:0;padding:0}
+.one .it{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:14px 0;border-top:1px solid var(--line)}
+.one .it:first-child{border-top:0}
+.one .it>div,.one .it label>span{display:flex;flex-direction:column;gap:3px;min-width:0}
+.one .it b{font-size:16px;font-weight:600}
+.one .it small{color:var(--mute);font-size:13px}
+.one .it label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;flex:1}
+.one input[type=checkbox]{width:24px;height:24px;flex:none;accent-color:var(--sky);margin-top:1px}
+.one input.kin{width:120px;min-height:42px;border:1px solid var(--line);border-radius:9px;padding:6px 10px;font-size:16px;background:var(--card);color:var(--ink)}
+.dg{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:18px}
+.dc{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card);display:flex;flex-direction:column;gap:10px}
+.dc h3{margin:0;font-size:15px;color:var(--mute);font-weight:500}
+.dc .big{font-size:34px;line-height:1.1;color:var(--head);font-variant-numeric:tabular-nums;display:block}
+.dc .big *{font-size:inherit;font-weight:inherit}
+.dc .big .of{font-size:15px;color:var(--mute);font-weight:400}
+.dc .dcm small{color:var(--mute);font-size:13px}
+.dcv{display:flex;gap:16px;align-items:center}.dcv>:last-child{flex:1;min-width:0}
+.ring .rt{font-size:17px;font-weight:700;fill:var(--head)}
+.hbr{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.hbr li{display:grid;grid-template-columns:70px minmax(0,1fr) 78px;gap:8px;align-items:center;font-size:13px}
+.hbr .hl{color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hbr .ht{height:10px;background:var(--tint);border-radius:99px;overflow:hidden}
+.hbr .ht i{display:block;height:100%;background:var(--strong);border-radius:99px}
+.hbr .ht i.bad{background:var(--bad)}
+.hbr .hv{color:var(--mute);font-variant-numeric:tabular-nums;min-width:28px;text-align:end}
+.stk .sb{display:flex;gap:2px;height:14px;border-radius:99px;overflow:hidden;margin-bottom:8px}
+.stk .sb i{display:block}
+.lg{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--mute)}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:4px;vertical-align:-1px}
+i.ok{background:var(--ok)}i.run{background:light-dark(#D99A2B,#E0B062)}i.bad{background:var(--bad)}
+.qcol{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;height:110px;align-items:end;margin-top:6px}
+.qc1{display:flex;flex-direction:column;align-items:center;gap:4px;height:100%}
+.qc1 .bars{flex:1;width:100%;display:flex;gap:3px;align-items:flex-end;justify-content:center}
+.qc1 .bars i{display:block;width:14px;border-radius:4px 4px 0 0;min-height:2px}
+i.tg1{background:var(--tint);border:1px solid var(--line)}i.ac1{background:var(--strong)}
+.qc1 small{font-size:12px;color:var(--mute)}
+.chips2{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.chips2 li{width:30px;height:30px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;background:var(--tint);color:var(--mute);border:1px solid var(--line)}
+.chips2 li.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.chips2 li.run{background:light-dark(#FDF0D9,#4A3A1A);color:light-dark(#8A5A00,#F5D9A8);border-color:light-dark(#D99A2B,#E0B062)}
+.badc{color:var(--bad)}
+.dtab th,.dtab td{vertical-align:middle}.dtab tbody th{font-weight:500;color:var(--ink);text-align:start}
 .dt.e{background:var(--card);color:var(--head);border:1.5px solid var(--strong)}
 
 </style>
@@ -940,7 +982,7 @@ $('#gF').addEventListener('submit',async e=>{e.preventDefault();const E=$('#gE')
  boot()});
 
 /* ================= v3: simplified quarterly plan ================= */
-ROUTES.length=0;ROUTES.push(['home','لوحة المتابعة'],['dept','صفحة الإدارة'],['plan','خطة الإدارة'],['meetings','الاجتماعات'],['goals','الأهداف الكبرى'],['programs','البرامج الرئيسية'],['departments','الإدارات'],['strategy','الاستراتيجية']);
+ROUTES.length=0;ROUTES.push(['home','لوحة الخطة'],['dept','صفحة الإدارة'],['plan','خطة الإدارة'],['meetings','الاجتماعات'],['goals','الأهداف الكبرى'],['programs','البرامج الرئيسية'],['departments','الإدارات'],['strategy','الاستراتيجية']);
 MR.length=0;MR.push('home','plan','meetings','goals');
 const MLBL={home:'الرئيسية',plan:'خطة إدارتي'};
 MCOLS.length=0;MCOLS.push('inits','kpis','meetings','stats','marks','subs');
@@ -1115,6 +1157,68 @@ function myTasks(){const id=myDept(),d=dept(id);if(!d)return{h:`<div class="vh">
  ${ks.length?`<section class="sec box"><header><h2>أرقام المؤشرات في ${QN[q-1]}</h2><span>تُعبأ قبل نهاية الربع</span></header><div class="tw"><table class="kv"><thead><tr><th>المؤشر</th><th>المستهدف</th><th>الفعلي</th><th>الحالة</th></tr></thead><tbody>${kv}</tbody></table></div><p class="note" style="margin:8px 0 0">اكتب الرقم الفعلي ويُحفظ تلقائياً. إذا كان الفرق كبيراً عن المستهدف، اكتب السبب من صفحة خطة إدارتي.</p></section>`:''}`}}
 V.home=()=>ME?.role==='manager'?myTasks():adminHome();
 document.addEventListener('change',e=>{if(e.target.id==='mq'){MQ=+e.target.value;render(true)}});
+/* ================= v5: one-list tasks + admin dashboard ================= */
+MR.length=0;MR.push('home','plan','meetings');
+function myTasks(){const id=myDept(),d=dept(id);if(!d)return{h:`<div class="vh"><div><h1>المطلوب مني</h1></div></div>`,b:`<div class="empty"><b>حسابك غير مربوط بإدارة</b>تواصل مع الرئيس التنفيذي.</div>`};
+ const q=curQ(),st=S.stats.filter(x=>x.dept===id),its=S.inits.filter(i=>i.dept===id).sort((a,b)=>(+a.seq||0)-(+b.seq||0)),ks=S.kpis.filter(k=>k.dept===id),sub=subOf(id,q);
+ const B=(t,act)=>`<button class="btn sm pri" type="button" ${act}>${t}</button>`,items=[];
+ if(st.length<5)items.push({k:'f',t:`سجّل أرقام 2026 (باقي ${5-st.length})`,b:B('إضافة','data-act="add:stats"')});
+ if(its.length<3)items.push({k:'f',t:`أضف مبادرة (باقي ${3-its.length})`,b:B('إضافة','data-act="add:inits"')});
+ its.forEach(i=>{const c=iCode(i);
+  if(!i.prog)items.push({k:'f',t:`اختر البرنامج لمبادرة ${c}`,b:B('فتح',`data-act="edit:inits:${i.id}"`)});
+  if(!(i.acts||[]).length)items.push({k:'f',t:`أضف أنشطة لمبادرة ${c}`,b:B('فتح',`data-act="edit:inits:${i.id}"`)});
+  else if((i.acts||[]).some(a=>!actQ(a)))items.push({k:'f',t:`حدد ربع أنشطة مبادرة ${c}`,b:B('فتح',`data-act="edit:inits:${i.id}"`)});
+  if(!ks.some(k=>k.init===i.id))items.push({k:'f',t:`أضف مؤشراً لمبادرة ${c}`,b:B('إضافة',`data-addkpi="${i.id}"`)})});
+ ks.filter(k=>kT(k,q)==null).forEach(k=>items.push({k:'f',t:`حدد مستهدف ${QN[q-1]}: ${k.name}`,b:B('فتح',`data-act="edit:kpis:${k.id}"`)}));
+ const gaps=items.length;
+ if(!gaps&&sub?.status!=='معتمدة'&&sub?.status!=='مرسلة')items.push({k:'f',t:`أرسل خطة ${QN[q-1]} للاعتماد`,s:sub?.status==='معادة'?('أُعيدت: '+(sub.note||'عدّلها وأرسلها مرة ثانية')):'',b:B('إرسال',`data-sub="submit|${id}|${q}"`)});
+ const can=allowed('inits',{dept:id});
+ const tasks=[...its.flatMap(i=>(i.acts||[]).map((a,j)=>({a,j,i})).filter(x=>actQ(x.a)===q).map(({a,j,i})=>({done:a.done,t:a.t,s:`مبادرة ${iCode(i)}`,ck:`act|${i.id}|${j}`,ok:can}))),
+  ...outsOf(id).filter(o=>!o.q||+o.q===q).map(o=>({done:o.done,t:o.t,s:`من اجتماع ${o.md?fd(o.md):o.mt}`,ck:`out|${o.mid}|${o.i}`,ok:allowed('meetings',{dept:id})})),
+  ...S.goals.filter(gOk).flatMap(g=>(g.tasks||[]).map((t,i)=>({t,i,g})).filter(x=>x.t.dept===id).map(({t,i,g})=>({done:t.done||markOf(g.id,i)?.done,t:t.t,s:g.name,ck:`gt|${g.id}|${i}|${id}`,ok:allowed('marks',{dept:id})})))];
+ tasks.filter(x=>!x.done).forEach(x=>items.push({k:'c',t:x.t,s:x.s,ck:x.ck,ok:x.ok}));
+ const nowD=new Date(),lastM=nowD.getFullYear()===2027&&nowD.getMonth()%3===2,kqs=[...(q>1&&nowD.getFullYear()===2027?[q-1]:[]),...(lastM?[q]:[])];
+ kqs.forEach(qq=>ks.filter(k=>kA(k,qq)==null).forEach(k=>items.push({k:'n',t:`اكتب الرقم الفعلي لـ${QN[qq-1]}: ${k.name}`,s:`المستهدف: ${kT(k,qq)==null?'—':nf.format(kT(k,qq))} ${k.unit||''}`,b:`<input class="kin" inputmode="decimal" aria-label="الفعلي لمؤشر ${esc(k.name)}" data-kq="${k.id}|q${qq}" placeholder="الرقم…" ${allowed('kpis',k)?'':'readonly'}>`})));
+ const dn=tasks.filter(x=>x.done);
+ const li=x=>x.k==='c'?`<li class="it"><label><input type="checkbox" ${x.ok?'':'disabled'} data-ck="${esc(x.ck)}"><span><b>${esc(x.t)}</b>${x.s?`<small>${esc(x.s)}</small>`:''}</span></label></li>`
+  :`<li class="it"><div><b>${esc(x.t)}</b>${x.s?`<small>${esc(x.s)}</small>`:''}</div>${x.b}</li>`;
+ const banner=sub?.status==='مرسلة'?`<div class="note-wait">خطتك مرسلة وبانتظار الاعتماد.</div>`:sub?.status==='معتمدة'?`<div class="note-ok">${I.check} خطة ${QN[q-1]} معتمدة.</div>`:'';
+ return{h:`<div class="vh"><div><h1>المطلوب مني</h1><p>${esc(d.name)}، ${QN[q-1]}</p></div></div>`,
+ b:`${banner?`<div class="sec">${banner}</div>`:''}<section class="sec box">${items.length?`<ul class="one">${items.map(li).join('')}</ul>`:`<div class="empty"><b>ما عليك شي الحين</b>كل المطلوب في ${QN[q-1]} منجز.</div>`}
+ ${dn.length?`<details class="dn-list"><summary>أنجزت ${dn.length}</summary><ul class="one">${dn.map(x=>`<li class="it"><label><input type="checkbox" checked ${x.ok?'':'disabled'} data-ck="${esc(x.ck)}"><span><b class="dn">${esc(x.t)}</b><small>${esc(x.s)}</small></span></label></li>`).join('')}</ul></details>`:''}</section>`}}
+
+/* ---- admin dashboard ---- */
+const ring=(p,sz=88,lab)=>{const r=(sz-12)/2,c=2*Math.PI*r,v=Math.max(0,Math.min(100,p||0));return`<svg class="ring" width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}" role="img" aria-label="${esc(lab||'')} ${Math.round(v)}%"><circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="var(--tint)" stroke-width="10"/>${v>0?`<circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="var(--strong)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${c*v/100} ${c}" transform="rotate(-90 ${sz/2} ${sz/2})"/>`:''}<text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" class="rt" dir="ltr">${Math.round(v)}%</text></svg>`};
+const hbars=(rows,fmt=v=>nf.format(v),max)=>{const m=max||Math.max(1,...rows.map(r=>r.v));return`<ul class="hbr">${rows.map(r=>`<li title="${esc(r.l)}: ${fmt(r.v)}"><span class="hl">${esc(r.l)}</span><span class="ht"><i style="width:${Math.max(r.v>0?2:0,r.v/m*100)}%" class="${r.c||''}"></i></span><span class="hv">${fmt(r.v)}</span></li>`).join('')}</ul>`};
+const qcols=(t,a)=>{const m=Math.max(1,...t,...a.map(x=>x||0));return`<div class="qcol" role="img" aria-label="المستهدف والفعلي لكل ربع">${[0,1,2,3].map(i=>`<div class="qc1" title="${QN[i]}: المستهدف ${nf.format(t[i]||0)}، الفعلي ${a[i]==null?'لم يُدخل':nf.format(a[i])}"><div class="bars"><i class="tg1" style="height:${(t[i]||0)/m*100}%"></i><i class="ac1" style="height:${(a[i]||0)/m*100}%"></i></div><small>ر${i+1}</small></div>`).join('')}</div><div class="lg"><span><i class="tg1"></i>المستهدف</span><span><i class="ac1"></i>الفعلي</span></div>`};
+function dash(){const cq=curQ(),q=QS,ds=deptsSorted(),allActs=S.inits.flatMap(i=>(i.acts||[]).map(a=>({a,i})));
+ const due=allActs.filter(x=>actQ(x.a)&&actQ(x.a)<=cq),dueDone=due.filter(x=>x.a.done).length,pAct=due.length?Math.round(dueDone/due.length*100):0;
+ const late=allActs.filter(x=>actQ(x.a)&&actQ(x.a)<cq&&!x.a.done);
+ const kv=S.kpis.map(k=>({k,s:kQ(k,q)})),kin=kv.filter(x=>x.s.r!=null),kOk=kin.filter(x=>x.s.c==='ok').length,kRun=kin.filter(x=>x.s.c==='run').length,kBad=kv.filter(x=>x.s.c==='bad').length;
+ const pK=kin.length?Math.round(kin.reduce((s,x)=>s+Math.min(1,x.s.r),0)/kin.length*100):0;
+ const bk=S.kpis.filter(k=>/مستفيد/.test(k.unit||'')&&k.calc!=='آخر قيمة');
+ const bT=[1,2,3,4].map(i=>bk.reduce((s,k)=>s+(kT(k,i)||0),0)),bA=[1,2,3,4].map(i=>{const v=bk.map(k=>kA(k,i)).filter(v=>v!=null);return v.length?v.reduce((s,x)=>s+x,0):null});
+ const bYear=bT.reduce((s,x)=>s+x,0),bDone=bA.reduce((s,x)=>s+(x||0),0);
+ const progs=S.programs.map(p=>({l:p.name,v:num(p.budget)||S.inits.filter(i=>i.prog===p.id).reduce((s,i)=>s+(num(i.budget)||0),0)})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v),bud=progs.reduce((s,x)=>s+x.v,0);
+ const withPlan=ds.filter(d=>S.inits.some(i=>i.dept===d.id)),appr=ds.filter(d=>subOf(d.id,q)?.status==='معتمدة'),sent=ds.filter(d=>subOf(d.id,q)?.status==='مرسلة');
+ const lateBy=ds.map(d=>({l:d.name.replace(/^إدارة /,''),v:late.filter(x=>x.i.dept===d.id).length,c:'bad'})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v);
+ const deptRows=ds.map(d=>{const da=due.filter(x=>x.i.dept===d.id),dk=kv.filter(x=>x.k.dept===d.id&&x.s.r!=null);return{l:d.name.replace(/^إدارة /,''),id:d.id,a:da.length?Math.round(da.filter(x=>x.a.done).length/da.length*100):null,k:dk.length?Math.round(dk.reduce((s,x)=>s+Math.min(1,x.s.r),0)/dk.length*100):null,n:S.inits.filter(i=>i.dept===d.id).length,st:subOf(d.id,q)?.status}});
+ const pend=S.subs.filter(s=>s.status==='مرسلة');
+ const card=(t,big,sub,viz)=>`<article class="dc"><h3>${t}</h3><div class="dcm"><div><b class="big">${big}</b><small>${sub}</small></div></div>${viz}</article>`;
+ return{h:`<div class="vh"><div><h1>لوحة الخطة 2027</h1><p>التقدم في الخطة التشغيلية من كل النواحي، محدّث مباشرة من إدخالات الإدارات.</p></div><div class="acts"><label class="qsel">مؤشرات <select id="dq" aria-label="ربع المؤشرات">${QN.map((n,i)=>`<option value="${i+1}" ${q===i+1?'selected':''}>${n}</option>`).join('')}</select></label></div></div>`,
+ b:`${pend.length?`<section class="sec box hi"><header><h2>بانتظار اعتمادك</h2><span>${pend.length}</span></header><ul class="rl">${pend.map(s=>`<li><span class="ri run"></span><div><b>${esc(dName(s.dept))}</b><small>خطة ${QN[s.q-1]}</small></div><div class="acts"><button class="btn sm" type="button" data-od="${esc(s.dept)}" data-go="plan">مراجعة</button><button class="btn sm pri" type="button" data-sub="approve|${esc(s.dept)}|${s.q}">اعتماد</button></div></li>`).join('')}</ul></section>`:''}
+ <div class="dg">
+ ${card('إنجاز أنشطة الخطة',`<bdi>${pAct}%</bdi>`,`${nf.format(dueDone)} من ${nf.format(due.length)} نشاط مستحق حتى ${QN[cq-1]}`,`<div class="dcv">${ring(pAct,96,'إنجاز الأنشطة')}${hbars([1,2,3,4].map(i=>{const l=allActs.filter(x=>actQ(x.a)===i);return{l:'ر'+i,v:l.length?Math.round(l.filter(x=>x.a.done).length/l.length*100):0}}),v=>v+'%',100)}</div>`)}
+ ${card(`تحقق المؤشرات، ${QN[q-1]}`,`<bdi>${pK}%</bdi>`,`${kin.length} من ${S.kpis.length} مؤشر أُدخلت قيمته`,`<div class="dcv">${ring(pK,96,'تحقق المؤشرات')}<div class="stk"><div class="sb">${[['ok',kOk],['run',kRun],['bad',kBad]].map(([c,n])=>n?`<i class="${c}" style="flex:${n}" title="${n}"></i>`:'').join('')||'<i style="flex:1;background:var(--tint)"></i>'}</div><div class="lg"><span><i class="ok"></i>محقق ${kOk}</span><span><i class="run"></i>قريب ${kRun}</span><span><i class="bad"></i>دون أو لم يُدخل ${kBad}</span></div></div></div>`)}
+ ${card('المستفيدون المخدومون',nf.format(bDone),`من ${nf.format(bYear)} مستفيد مستهدف في 2027`,`${bar(bYear?Math.round(bDone/bYear*100):0,1)}${qcols(bT,bA)}`)}
+ ${card('الموازنة المبدئية',nf.format(bud),'ريال موزعة على البرامج',hbars(progs.slice(0,6),v=>nf.format(v)))}
+ ${card(`جاهزية خطط ${QN[q-1]}`,`${appr.length} <small class="of">من ${withPlan.length||ds.length}</small>`,`إدارة خطتها معتمدة، و${sent.length} بانتظار الاعتماد`,`<div class="dcv">${ring(withPlan.length?appr.length/withPlan.length*100:0,96,'جاهزية الخطط')}<ul class="chips2">${ds.map(d=>{const s=subOf(d.id,q)?.status;return`<li class="${s==='معتمدة'?'ok':s==='مرسلة'?'run':''}" title="${esc(d.name)}: ${s||'لم تُرسل'}">${d.code||''}</li>`}).join('')}</ul></div>`)}
+ ${card('أنشطة متأخرة',`<span class="${late.length?'badc':''}">${late.length}</span>`,`نشاط من الأرباع الماضية لم يُنجز`,late.length?hbars(lateBy,v=>nf.format(v)):'<p class="muted" style="margin:8px 0 0">لا أنشطة متأخرة.</p>')}
+ </div>
+ <section class="sec box"><header><h2>التقدم حسب الإدارة</h2><span>إنجاز الأنشطة المستحقة، وتحقق مؤشرات ${QN[q-1]}</span></header><div class="tw"><table class="dtab"><thead><tr><th>الإدارة</th><th>المبادرات</th><th>إنجاز الأنشطة</th><th>تحقق المؤشرات</th><th>خطة الربع</th><th></th></tr></thead><tbody>${deptRows.map(r=>`<tr class="rw"><th scope="row">${esc(r.l)}</th><td class="n">${r.n||'—'}</td><td>${r.a==null?'<span class="muted">—</span>':`<div class="mini">${bar(r.a,1)}<span dir="ltr">${r.a}%</span></div>`}</td><td>${r.k==null?'<span class="muted">—</span>':`<div class="mini">${bar(r.k,1)}<span dir="ltr">${r.k}%</span></div>`}</td><td>${r.st?pill(r.st,r.st==='معتمدة'?'ok':r.st==='مرسلة'?'run':'bad'):pill('لم تُرسل','')}</td><td><button class="btn sm" type="button" data-od="${esc(r.id)}" data-go="dept">فتح</button></td></tr>`).join('')}</tbody></table></div></section>`}}
+V.home=()=>ME?.role==='manager'?myTasks():dash();
+MLBL.home='المطلوب مني';
+document.addEventListener('change',e=>{if(e.target.id==='dq'){QS=+e.target.value;render(true)}});
 /* ---------- boot ---------- */
 function meUi(){const m=$('#me');m.hidden=false;m.innerHTML=`<b>${esc(ME.name)}</b><span>${ROLE[ME.role]}${ME.role==='manager'&&ME.depts?.length?'، '+esc(dl2(ME.depts)):''}</span><button class="btn sm" type="button" data-me="acct">حسابي</button>`}
 let booted=false;
